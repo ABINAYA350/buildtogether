@@ -38,7 +38,8 @@ router.post("/", async (req, res, next) => {
 
     const analysis = await analyzeProject(projectData);
 
-    return res.json({ success: true, analysis });
+    return res.json(analysis);
+
   } catch (error) {
     console.error("Error in /analyze-project:", error);
     if (error.response) {
